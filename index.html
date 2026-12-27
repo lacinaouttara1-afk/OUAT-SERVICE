@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUAT-SERVICE — Missions en ligne</title>
+<style>
+:root{--green:#15803d;--dark:#14532d;--pale:#f0fdf4;--white:#fff;--ink:#173321}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--green);color:var(--white)}
+header{max-width:1100px;margin:auto;padding:20px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.55rem;font-weight:800;letter-spacing:.4px}.tag{font-size:.85rem;opacity:.9}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.btn{border:0;border-radius:10px;padding:10px 14px;background:#fff;color:var(--dark);font-weight:700;cursor:pointer}
+nav button.active{background:var(--dark);color:#fff;outline:1px solid #fff}
+main{max-width:1100px;margin:12px auto 50px;padding:0 18px}
+.panel{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 12px 30px #064e3b33}
+.hero{padding:38px 26px;text-align:center}.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px;color:var(--dark)}.hero p{font-size:1.1rem;line-height:1.6;color:#45614d;max-width:650px;margin:0 auto 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.card{border:1px solid #d9eadf;border-radius:15px;padding:18px;background:#fff}
+.card h3{margin:0 0 8px;color:var(--dark)}.muted{color:#627467;font-size:.92rem;line-height:1.5}
+.amount{font-size:1.45rem;font-weight:800;color:var(--green);margin:12px 0}
+.notice{background:#fff7d6;border-left:4px solid #d6a400;padding:13px 15px;border-radius:8px;color:#5b4a16;line-height:1.5;margin-top:18px}
+label{display:block;font-weight:700;margin:14px 0 6px}input,select{width:100%;padding:12px;border:1px solid #b8cdbd;border-radius:9px;font:inherit;color:#173321}
+form{max-width:520px}.btn{background:var(--green);color:#fff;margin-top:16px}.btn.secondary{background:#e7f5eb;color:var(--dark)}
+h2{color:var(--dark);margin-top:0}footer{text-align:center;padding:0 18px 28px;color:#e8fff0;font-size:.85rem}
+.hidden{display:none}.stat{background:var(--pale);padding:18px;border-radius:13px}.stat strong{font-size:1.6rem;color:var(--green);display:block;margin-top:6px}
+@media(max-width:600px){header{align-items:flex-start}nav{width:100%}nav button{flex:1 1 42%}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">OUAT-SERVICE</div><div class="tag">Des missions, des compétences, des opportunités.</div></div>
+ <nav aria-label="Navigation principale">
+  <button class="active" data-page="home">Accueil</button><button data-page="missions">Missions</button>
+  <button data-page="signup">Inscription</button><button data-page="login">Connexion</button>
+  <button data-page="payments">Paiements</button><button data-page="profile">Profil</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page panel hero">
+ <h1>Bienvenue sur OUAT-SERVICE</h1>
+ <p>Une maquette de plateforme pour mettre en relation des clients qui ont de petites tâches à confier et des personnes qui souhaitent proposer leurs compétences.</p>
+ <button class="btn" onclick="showPage('missions')">Découvrir les missions</button>
+ <div class="grid">
+  <div class="card"><h3>Inscription gratuite</h3><div class="muted">Aucun frais d'inscription dans le concept du projet.</div></div>
+  <div class="card"><h3>Missions claires</h3><div class="muted">Chaque tâche doit préciser le travail demandé, le délai et la rémunération.</div></div>
+  <div class="card"><h3>Paiements transparents</h3><div class="muted">Les paiements ne seront activés qu'après mise en place d'un système sécurisé.</div></div>
+ </div>
+ <div class="notice"><strong>À savoir :</strong> ceci est une démonstration locale. Le site n'est pas encore publié sur Internet, ne crée pas de vrais comptes et ne verse pas d'argent.</div>
+</section>
+
+<section id="missions" class="page panel hidden">
+ <h2>Missions disponibles — exemples</h2>
+ <p class="muted">Ces missions illustrent le fonctionnement possible. Elles ne sont pas proposées par de vrais clients.</p>
+ <div class="grid">
+  <article class="card"><h3>Saisie de texte</h3><p class="muted">Recopier proprement un court document fourni par un client.</p><div class="amount">2 000 FCFA</div><span class="muted">Rémunération fictive d'exemple</span></article>
+  <article class="card"><h3>Traduction courte</h3><p class="muted">Traduire un court texte entre le français et l'anglais, si tu maîtrises les deux langues.</p><div class="amount">5 €</div><span class="muted">Rémunération fictive d'exemple</span></article>
+  <article class="card"><h3>Création d'affiche</h3><p class="muted">Préparer une affiche simple à partir des informations du client.</p><div class="amount">3 500 FCFA</div><span class="muted">Rémunération fictive d'exemple</span></article>
+ </div>
+ <div class="notice">Avant toute vraie mission, il faudra vérifier l'identité du client, confirmer le budget et définir les conditions de validation. Ne paie jamais pour obtenir une mission.</div>
+</section>
+
+<section id="signup" class="page panel hidden">
+ <h2>Créer un compte — aperçu</h2><p class="muted">Le formulaire ci-dessous est uniquement visuel : aucune information n'est envoyée ni enregistrée.</p>
+ <form onsubmit="event.preventDefault();alert('Démo uniquement : l’inscription réelle n’est pas encore activée.');">
+  <label for="name">Nom complet</label><input id="name" autocomplete="off" placeholder="Ton nom (exemple)" required>
+  <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="off" placeholder="exemple@email.com" required>
+  <label for="country">Pays</label><select id="country"><option>Côte d'Ivoire</option><option>Sénégal</option><option>Mali</option><option>France</option><option>Autre</option></select>
+  <label for="currency">Monnaie préférée</label><select id="currency"><option>FCFA</option><option>Euros</option></select>
+  <button class="btn" type="submit">Prévisualiser l'inscription</button>
+ </form>
+</section>
+
+<section id="login" class="page panel hidden">
+ <h2>Connexion — aperçu</h2><p class="muted">N'utilise pas ton vrai mot de passe ici : la connexion n'est pas encore activée.</p>
+ <form onsubmit="event.preventDefault();alert('La connexion réelle sera disponible après la création du système sécurisé.');">
+  <label for="loginemail">Adresse e-mail</label><input id="loginemail" type="email" placeholder="exemple@email.com" required>
+  <label for="pass">Mot de passe fictif</label><input id="pass" type="password" placeholder="Démo seulement" required>
+  <button class="btn" type="submit">Se connecter</button>
+ </form>
+</section>
+
+<section id="payments" class="page panel hidden">
+ <h2>Mes paiements — aperçu</h2>
+ <div class="grid">
+  <div class="stat">Solde de démonstration<strong>0 FCFA</strong></div>
+  <div class="stat">Solde de démonstration<strong>0 €</strong></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Moyens envisagés</h3><p class="muted">Mobile Money et virement bancaire, sous réserve de trouver un prestataire adapté, de vérifier ses conditions et de respecter les règles applicables.</p></div>
+ <div class="notice">Aucun paiement, retrait ou transfert d'argent n'est possible dans cette maquette. Ne saisis pas de numéro de compte ou de portefeuille ici.</div>
+</section>
+
+<section id="profile" class="page panel hidden">
+ <h2>Mon profil — aperçu</h2>
+ <p class="muted">Les informations restent dans cette page et ne sont pas sauvegardées.</p>
+ <label for="displayname">Nom affiché</label><input id="displayname" placeholder="Exemple : Membre OUAT">
+ <label for="skill">Compétence principale</label><select id="skill"><option>Saisie de texte</option><option>Traduction</option><option>Création d'affiches</option><option>Recherche en ligne</option></select>
+ <button class="btn" onclick="alert('Aperçu uniquement : le profil ne sera pas enregistré.')">Prévisualiser mon profil</button>
+</section>
+</main>
+<footer>OUAT-SERVICE · Prototype de démonstration · Pas encore un service de missions ou de paiement réel.</footer>
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+</script>
+</body></html>
